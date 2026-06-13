@@ -1,117 +1,34 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
-/* Reset and base styles */
-* {
-  @apply m-0 p-0 box-border;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: Inter, system-ui, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  .dark body {
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
 }
 
-html,
-body {
-  @apply h-full w-full;
-}
-
-body {
-  @apply bg-surface dark:bg-surface-dark text-secondary-900 dark:text-white transition-colors duration-300;
-}
-
-/* Global animations */
 @layer utilities {
-  .transition-base {
-    @apply transition-all duration-300 ease-in-out;
+  .text-muted {
+    color: #64748b;
   }
-
-  .transition-fast {
-    @apply transition-all duration-150 ease-in-out;
-  }
-
-  .transition-slow {
-    @apply transition-all duration-500 ease-in-out;
-  }
-
-  .glass {
-    @apply bg-white/10 backdrop-blur-md border border-white/20;
-  }
-
-  .glass-dark {
-    @apply bg-black/20 backdrop-blur-md border border-white/10;
-  }
-
-  .gradient-text {
-    @apply bg-gradient-to-r from-primary-500 to-accent-600 bg-clip-text text-transparent;
-  }
-
-  .shadow-glow {
-    @apply shadow-glow hover:shadow-glow-lg transition-shadow duration-300;
-  }
-
-  .focus-ring {
-    @apply outline-none ring-2 ring-primary-500 ring-offset-2 dark:ring-offset-secondary-900;
-  }
-
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* Advanced Animations */
-@keyframes holographicShine {
-  0% {
-    transform: translateX(-150%) skewX(-20deg);
-  }
-  100% {
-    transform: translateX(200%) skewX(-20deg);
-  }
-}
-
-.animate-holographic-shine {
-  animation: holographicShine 2s infinite ease-in-out;
-}
-
-/* Gradient background effects */
-@layer components {
-  .gradient-bg {
-    @apply bg-gradient-to-br from-surface via-primary-50 to-accent-50 dark:from-surface-dark dark:via-primary-950/20 dark:to-accent-950/20;
-  }
-
-  .gradient-overlay {
-    @apply absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none;
-  }
-}
-
-/* Bottom overlay gradient for images */
-#bottom {
-  @apply bg-gradient-to-t from-black via-black/50 to-transparent;
-}
-
-/* Smooth scroll behavior */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Selection styling */
-::selection {
-  @apply bg-primary-500 text-white;
-}
-
-::-moz-selection {
-  @apply bg-primary-500 text-white;
-}
-
-/* Scrollbar styling */
-::-webkit-scrollbar {
-  @apply w-2 h-2;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-secondary-100 dark:bg-secondary-800;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-secondary-400 dark:bg-secondary-600 rounded-full hover:bg-secondary-500 dark:hover:bg-secondary-500;
 }
